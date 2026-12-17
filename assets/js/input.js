@@ -1,17 +1,16 @@
 function checkUserNumber() {
   const userInput = prompt("Введіть число:");
 
-  if (userInput === null || userInput.trim() === "") {
+  if (
+    userInput === null ||
+    userInput.trim() === "" ||
+    Number.isNaN(Number(userInput))
+  ) {
     alert("Це не число");
     return;
   }
 
   const userNumber = Number(userInput);
-
-  if (Number.isNaN(userNumber)) {
-    alert("Це не число");
-    return;
-  }
 
   if (userNumber > 0) {
     alert("Додатнє");

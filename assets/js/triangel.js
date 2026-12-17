@@ -3,7 +3,6 @@ const SIDE_B = 4;
 const SIDE_C = 5;
 
 function isTrianglePossible(sideA = SIDE_A, sideB = SIDE_B, sideC = SIDE_C) {
-
   const validNumbersCheck =
     typeof sideA === "number" &&
     typeof sideB === "number" &&
@@ -16,12 +15,7 @@ function isTrianglePossible(sideA = SIDE_A, sideB = SIDE_B, sideC = SIDE_C) {
     return false;
   }
 
-  const positiveCheck =
-    sideA > 0 &&
-    sideB > 0 &&
-    sideC > 0;
-
-  if (!positiveCheck) {
+  if (sideA <= 0 || sideB <= 0 || sideC <= 0) {
     return false;
   }
 
